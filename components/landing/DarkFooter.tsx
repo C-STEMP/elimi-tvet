@@ -156,7 +156,7 @@ export function DarkFooter() {
                 </li>
                 <li>
                   <Link
-                    href="#privacy"
+                    href="/privacy-policy"
                     className="hover:text-white transition-colors"
                   >
                     Privacy Policy

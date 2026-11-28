@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import CountUp from "react-countup";
 import { TiStarFullOutline } from "react-icons/ti";
 import {
   heroImg1,
@@ -14,7 +13,6 @@ import {
   womanOnSystem,
   playIcon,
 } from "@/assets";
-import { useLmsPublicStats } from "@/features/public-stats";
 import { AuthMode } from "./PlatformSelectModal";
 
 interface MainHeroSectionProps {
@@ -22,14 +20,6 @@ interface MainHeroSectionProps {
 }
 
 export function MainHeroSection({ onOpenAuthModal }: MainHeroSectionProps) {
-  const { data: lmsStats } = useLmsPublicStats();
-
-  const learnersCount = lmsStats ? lmsStats.learners.total : null;
-  const publishedCoursesCount = lmsStats
-    ? lmsStats.unitOfferings.byStatus.published +
-      lmsStats.standaloneCourses.byStatus.published +
-      lmsStats.levelOfferings.byStatus.published
-    : null;
   return (
     <section className="w-full px-3 xs:px-4 sm:px-6 lg:px-8 xl:px-15 mx-auto pt-3 sm:pt-6 pb-6 sm:pb-8">
       <div className="relative overflow-hidden rounded-3xl sm:rounded-[36px] bg-[#FEEED3] border border-[#FEEAD4]/60 p-5 xs:p-6 sm:p-10 lg:p-14">
@@ -72,16 +62,7 @@ export function MainHeroSection({ onOpenAuthModal }: MainHeroSectionProps) {
                   5.0
                 </span>
                 <span className="text-[#333333] text-xs lg:text-sm font-medium">
-                  (
-                  {learnersCount !== null ? (
-                    <CountUp end={learnersCount} duration={2} separator="," />
-                  ) : (
-                    <span
-                      className="inline-block h-3.5 w-8 rounded bg-gray-200 animate-pulse align-middle"
-                      aria-hidden="true"
-                    />
-                  )}{" "}
-                  Happy Learners)
+                  (20k+ Happy Learners)
                 </span>
               </div>
             </div>
@@ -231,7 +212,7 @@ export function MainHeroSection({ onOpenAuthModal }: MainHeroSectionProps) {
                       className="object-contain"
                     />
 
-                    {/* Cute 2k+ Courses Badge (Matching Figma cutout alignment) */}
+                    {/* Cute 5k+ Courses Badge (Matching Figma cutout alignment) */}
                     <motion.a
                       href="#courses"
                       onClick={(e) => {
@@ -250,11 +231,11 @@ export function MainHeroSection({ onOpenAuthModal }: MainHeroSectionProps) {
                       }}
                       whileHover={{ scale: 1.05 }}
                       whileTap={{ scale: 0.95 }}
-                      className="absolute top-0 right-0 w-[53%] h-[32%] bg-[#FAB951] hover:bg-[#F9AE3B] text-[#222222] font-bold text-[8.5px] min-[360px]:text-[9.5px] xs:text-[10.5px] sm:text-xs md:text-sm lg:text-[16px] tracking-tight rounded-md xs:rounded-lg sm:rounded-xl md:rounded-[18px] flex items-center justify-center gap-1 xs:gap-1.5 sm:gap-2 md:gap-2.5 px-1 xs:px-1.5 sm:px-2.5 shadow-xs hover:shadow-md transition-all cursor-pointer z-10 select-none whitespace-nowrap"
-                      aria-label="Explore 2k+ Courses"
+                      className="absolute top-0 right-0 w-[53%] h-[32%] bg-[#FAB951] hover:bg-[#F9AE3B] text-[#222222] font-bold text-[8.5px] min-[360px]:text-[9.5px] min-[420px]:text-[11px] sm:text-xs md:text-sm lg:text-[16px] tracking-tight rounded-md min-[420px]:rounded-lg sm:rounded-xl md:rounded-[18px] flex items-center justify-center gap-1 min-[420px]:gap-1.5 sm:gap-2 md:gap-2.5 px-1.5 sm:px-2.5 overflow-hidden shadow-xs hover:shadow-md transition-all cursor-pointer z-10 select-none whitespace-nowrap"
+                      aria-label="Explore 5k+ Courses"
                     >
                       <svg
-                        className="w-2.5 h-2 xs:w-3.5 xs:h-2.5 sm:w-4.5 sm:h-3.5 md:w-5 md:h-4 text-[#222222] shrink-0"
+                        className="w-2.5 h-2 min-[420px]:w-3.5 min-[420px]:h-2.5 sm:w-4.5 sm:h-3.5 md:w-5 md:h-4 text-[#222222] shrink-0"
                         viewBox="0 0 24 18"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
@@ -277,20 +258,8 @@ export function MainHeroSection({ onOpenAuthModal }: MainHeroSectionProps) {
                           strokeLinejoin="round"
                         />
                       </svg>
-                      <span className="whitespace-nowrap font-bold text-[#222222]">
-                        {publishedCoursesCount !== null ? (
-                          <CountUp
-                            end={publishedCoursesCount}
-                            duration={2}
-                            separator=","
-                          />
-                        ) : (
-                          <span
-                            className="inline-block h-3.5 sm:h-4 w-7 sm:w-9 rounded bg-black/15 animate-pulse align-middle"
-                            aria-hidden="true"
-                          />
-                        )}{" "}
-                        Courses
+                      <span className="whitespace-nowrap truncate font-bold text-[#222222]">
+                        5k+ Courses
                       </span>
                     </motion.a>
                   </motion.div>
