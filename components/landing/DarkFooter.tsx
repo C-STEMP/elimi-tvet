@@ -148,7 +148,7 @@ export function DarkFooter() {
               <ul className="mt-4 space-y-2.5 text-xs sm:text-sm text-white/80">
                 <li>
                   <Link
-                    href="#terms"
+                    href="/terms-of-service"
                     className="hover:text-white transition-colors"
                   >
                     Terms Of Use
@@ -164,7 +164,7 @@ export function DarkFooter() {
                 </li>
                 <li>
                   <Link
-                    href="#conditions"
+                    href="/terms-of-service"
                     className="hover:text-white transition-colors"
                   >
                     Terms &amp; Conditions
